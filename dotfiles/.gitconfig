@@ -1,6 +1,6 @@
 [user]
-	email = kyle.ericson1@gmail.com
-	name = thisiskyle
+	email = none
+	name = none
 [core]
 	editor = nvim
 [alias]
@@ -11,3 +11,4 @@
     fu = !git commit --fixup=HEAD && git rebase --autosquash HEAD~2
     fix-author = commit --amend --reset-author --no-edit
     ffd = "!f() { git merge --ff-only \"$1\" && git branch -d \"$1\"; }; f"
+    sync = "!f() { git checkout \"$1\" && git pull && git remote prune origin }; f"

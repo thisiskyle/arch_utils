@@ -16,7 +16,6 @@ fi
 # source any machine specific profile stuff
 [[ -f ${HOME}/.profile_local ]] && source ${HOME}/.profile_local
 
-
 # uncomment to start X on login
 # if [[ \ 
 #     -z "$TMUX" \ 

@@ -2,14 +2,25 @@
 
 # open tmux with a dev env setup already
 tmuxdev() {
-    sessionName="${1:-my-session}"
+    local d="${PWD##*/}"
+    local sessionName="${1:-$d}"
+    sessionName="${sessionName//./_}"
+    sessionName="${sessionName//:/_}"
+    sessionName="${sessionName// /_}"
+
+    if tmux has-session -t "${sessionName}" 2>/dev/null; then
+        tmux attach-session -t "${sessionName}"
+        return 0
+    fi
+
     tmux new-session -d -s "${sessionName}" -n "editor"
-    tmux new-window -t "${sessionName}":1
-    tmux new-window -t "${sessionName}":2 -n "client"
-    tmux new-window -t "${sessionName}":3 -n "server"
+    tmux new-window -t "${sessionName}" -n "terminal"
+    tmux new-window -t "${sessionName}" -n "client"
+    tmux new-window -t "${sessionName}" -n "server"
     tmux select-window -t "${sessionName}":0
     tmux attach-session -t "${sessionName}"
 }
+
 
 
 set_cursor() {
@@ -19,6 +30,7 @@ Xcursor.size: 32
 EOF
 
 }
+
 
 
 dotman() {
@@ -65,7 +77,7 @@ dotman() {
 }
 
 
-# todo: this whole thing is broken
+# todo: this whole thing is broken because the paths have changed
 set_wallpaper() {
 
     wallpaper_locations=(
